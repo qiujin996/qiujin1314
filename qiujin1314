@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>相信自己</title>
+    <style>
+        /* 窗口样式 */
+        .popup {
+            position: fixed;
+            width: 220px;
+            height: 100px;
+            background-color: pink;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "楷体", serif;
+            font-size: 18px;
+            color: #353;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s;
+            z-index: 1000;
+            padding: 10px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        
+        .popup:hover {
+            transform: scale(1.05);
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: #f0f8ff;
+            overflow: hidden;
+        }
+        
+        .title {
+            text-align: center;
+            font-family: "楷体", serif;
+            color: #333;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">相信自己 - 温馨祝福</h1>
+    
+    <script>
+        // 随机生成位置和文字的函数
+        function createPopup() {
+            const texts = [
+                "不要熬夜", 
+                "天天开心", 
+                "谢谢你", 
+                "愿你去飞", 
+                "好好吃饭", 
+                "世界很大", 
+                "开心事", 
+                "好半天最严肃的愿望和温馨幸福", 
+                "请个好货", 
+                "好运常在"
+            ];
+            
+            const text = texts[Math.floor(Math.random() * texts.length)];
+            
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const left = Math.floor(Math.random() * (width - 220)); // 避免超出屏幕
+            const top = Math.floor(Math.random() * (height - 100));
+            
+            const popup = document.createElement("div");
+            popup.className = 'popup';
+            popup.textContent = text;
+            popup.style.left = `${left}px`;
+            popup.style.top = `${top}px`;
+            
+            // 点击"窗口"可删除，避免页面堆积
+            popup.addEventListener('click', function() {
+                document.body.removeChild(popup);
+            });
+            
+            document.body.appendChild(popup);
+        }
+        
+        // 生成100个"窗口"，每次间隔100ms
+        for (let i = 0; i < 100; i++) {
+            setTimeout(createPopup, i * 100);
+        }
+    </script>
+</body>
+</html>
